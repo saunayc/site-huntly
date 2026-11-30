@@ -494,3 +494,9 @@ Sending...
 Message received. Our team will get back to you within one business day.
 ### 286
 We could not send your message right now. Please try again shortly or reach us through the contact button in the corner of the screen.
+### 136
+Technology &amp; Fintech
+### 140
+Retail &amp; Consumer Goods
+### 160
+Automotive
