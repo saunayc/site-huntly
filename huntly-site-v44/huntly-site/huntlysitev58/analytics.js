@@ -96,12 +96,17 @@
     box.className = 'hck';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-live', 'polite');
-    box.setAttribute('aria-label', 'Aviso de cookies');
-    box.innerHTML =
-      '<p>Usamos cookies de estatística (Google Analytics) para entender como o site é usado e melhorá-lo. ' +
-      'Nada de publicidade. <a href="huntly-legal#privacidade">Política de privacidade</a></p>' +
-      '<div class="hck-actions"><button type="button" class="hck-no">Recusar</button>' +
-      '<button type="button" class="hck-yes">Aceitar</button></div>';
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    box.setAttribute('aria-label', en ? 'Cookie notice' : 'Aviso de cookies');
+    box.innerHTML = en
+      ? '<p>We use statistics cookies (Google Analytics) to understand how the site is used and improve it. ' +
+        'No advertising. <a href="/en/legal#privacidade">Privacy policy</a></p>' +
+        '<div class="hck-actions"><button type="button" class="hck-no">Decline</button>' +
+        '<button type="button" class="hck-yes">Accept</button></div>'
+      : '<p>Usamos cookies de estatística (Google Analytics) para entender como o site é usado e melhorá-lo. ' +
+        'Nada de publicidade. <a href="/huntly-legal#privacidade">Política de privacidade</a></p>' +
+        '<div class="hck-actions"><button type="button" class="hck-no">Recusar</button>' +
+        '<button type="button" class="hck-yes">Aceitar</button></div>';
     document.body.appendChild(box);
     box.querySelector('.hck-yes').addEventListener('click', function () {
       setChoice('granted'); box.remove(); loadGA();
