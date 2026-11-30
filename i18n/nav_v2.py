@@ -85,6 +85,7 @@ for f in sorted(glob.glob('*.html')):
     head_end = html.index('</head>')
     k = html.rindex('</style>', 0, head_end)
     html = html[:k] + NAV_CSS + LAYOUT_CSS + html[k:]
+    html = html.replace('não é sorte.<em>', 'não é sorte. <em>')  # espaço entre as frases do título
     html = html.replace('</body>', NAV_JS + '</body>', 1)
     open(f, 'w').write(html)
     print('menu novo:', f)
