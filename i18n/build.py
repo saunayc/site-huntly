@@ -142,17 +142,44 @@ def hreflang_block(slug):
             '<link rel="alternate" hreflang="en" href="' + BASE + SLUGS[slug] + '">\n'
             '<link rel="alternate" hreflang="x-default" href="' + BASE + pt_path(slug) + '">')
 
-LANG_CSS = '.nav-links li.nav-lang a{font-size:12px;font-weight:600;letter-spacing:.12em;}@media(min-width:1101px) and (max-width:1180px){.nav .nav-links{gap:16px;}}@media(min-width:1181px) and (max-width:1280px){.nav .nav-links{gap:26px;}}'
+GLOBE = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">'
+         '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>')
 
-def lang_li(label, href, hreflang, title):
-    return ('<li class="nav-lang"><a href="' + href + '" hreflang="' + hreflang + '" lang="' + hreflang +
-            '" title="' + title + '">' + label + '</a></li>\n      ')
+LANG_CSS = ('.nav-lang .lang-switch{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;'
+            'border:1px solid rgba(201,167,102,.6);border-radius:999px;color:#fff;font-size:12px;font-weight:600;'
+            'letter-spacing:.1em;line-height:1;white-space:nowrap;}'
+            '.nav-lang .lang-switch svg{width:14px;height:14px;color:var(--gold-bright,#C9A766);flex:none;}'
+            '.nav-lang .lang-cur{color:var(--gold-bright,#C9A766);}'
+            '.nav-lang .lang-sep{opacity:.4;}'
+            '.nav .nav-links .nav-lang a,.nav .nav-lang-mobile a{font-size:12px;font-weight:600;letter-spacing:.1em;color:#fff;opacity:.8;}'
+            '.nav .nav-links .nav-lang a:hover,.nav .nav-lang-mobile a:hover{opacity:1;color:var(--gold-bright,#C9A766);}'
+            '.nav.menu-open .nav-links li.nav-lang{border-bottom:none;padding:22px 0 4px;}'
+            '.nav.menu-open .nav-lang .lang-switch{padding:12px 18px;font-size:15px;gap:10px;}'
+            '.nav.menu-open .nav-lang .lang-switch svg{width:18px;height:18px;}'
+            '.nav.menu-open .nav-links .nav-lang a{display:inline;padding:0;font-size:15px;}'
+            '@media(min-width:1101px) and (max-width:1180px){.nav .nav-links{gap:12px;}}'
+            '@media(min-width:1181px) and (max-width:1280px){.nav .nav-links{gap:22px;}}'
+            '@media(min-width:1281px){.nav .nav-links{gap:28px;}}'
+            '.nav-lang-mobile{display:none;}'
+            '@media(max-width:1100px){.nav-lang-mobile{display:block;margin-left:auto;margin-right:4px;}.nav-lang-mobile + .nav-burger{margin-left:0;}}'
+            '@media(max-width:360px){.nav-lang-mobile .lang-switch svg{display:none;}}')
+
+def lang_li(cur, other, href, hreflang, title, group_label):
+    cur_html = '<span class="lang-cur" aria-current="true">' + cur + '</span>'
+    link_html = '<a href="' + href + '" hreflang="' + hreflang + '" lang="' + hreflang + '" title="' + title + '">' + other + '</a>'
+    sep = '<span class="lang-sep" aria-hidden="true">|</span>'
+    pair = (cur_html + sep + link_html) if cur == 'PT' else (link_html + sep + cur_html)  # sempre PT | EN
+    return ('<li class="nav-lang"><span class="lang-switch" role="group" aria-label="' + group_label + '">' + GLOBE +
+            pair + '</span></li>\n      ')
 
 def add_switcher(html, li):
     # insere o seletor antes do item "Contato"/"Contact" do menu
     m = re.search(r'(<ul class="nav-links">.*?)(<li><a href="[^"]*" class="nav-cta">)', html, re.S)
     assert m, 'menu não encontrado'
     html = html[:m.start(2)] + li + html[m.start(2):]
+    # cópia visível na barra do celular, ao lado do botão de menu
+    mobile = li.strip().replace('<li class="nav-lang">', '<div class="nav-lang nav-lang-mobile">').replace('</li>', '</div>')
+    html = html.replace('<button class="nav-burger"', mobile + '\n    <button class="nav-burger"', 1)
     if LANG_CSS not in html:
         head_end = html.index('</head>')
         k = html.rindex('</style>', 0, head_end)
@@ -190,7 +217,7 @@ def build_en(slug):
     # canonical + hreflang
     html = re.sub(r'<link rel="canonical" href="[^"]*">',
                   '<link rel="canonical" href="' + BASE + SLUGS[slug] + '">\n' + hreflang_block(slug), html, count=1)
-    html = add_switcher(html, lang_li('PT', pt_path(slug), 'pt-BR', 'Versão em português'))
+    html = add_switcher(html, lang_li('EN', 'PT', pt_path(slug), 'pt-BR', 'Ver em português', 'Language / Idioma'))
     html = html.replace('placeholder="(11) 99999-9999"', 'placeholder="+55 11 99999-9999"')
     dest = SLUGS[slug].lstrip('/') + ('/index.html' if slug == 'index' else '.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -202,7 +229,7 @@ def patch_pt(slug):
     html = open(src).read()
     if 'hreflang="en"' in html: return
     html = re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + '\n' + hreflang_block(slug), html, count=1)
-    html = add_switcher(html, lang_li('EN', SLUGS[slug], 'en', 'English version'))
+    html = add_switcher(html, lang_li('PT', 'EN', SLUGS[slug], 'en', 'View in English', 'Idioma / Language'))
     open(src, 'w').write(html)
 
 def build_sitemap():
