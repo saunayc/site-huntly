@@ -43,7 +43,8 @@ for f in sorted(glob.glob(os.path.join(HERE, 'tr_*.txt'))):
 T = {}
 for i, (page, pt) in enumerate(segs):
     if i in idx2en: T[pt] = idx2en[i]
-EXTRA = {  # textos que não passam pelo extrator (campos ocultos do formulário)
+EXTRA = {  # textos que não passam pelo extrator (campos ocultos do formulário, menu)
+    'Serviços': 'Services',
     'Site Huntly — Cadastro de Recrutador': 'Site Huntly (EN) — Partner Recruiter Sign-up',
     'Site Huntly — Executive Search': 'Site Huntly (EN) — Executive Search',
     'Site Huntly — Home': 'Site Huntly (EN) — Home',
@@ -146,20 +147,17 @@ GLOBE = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curren
          '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>')
 
 LANG_CSS = ('.nav-lang .lang-switch{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;'
-            'border:1px solid rgba(201,167,102,.6);border-radius:999px;color:#fff;font-size:12px;font-weight:600;'
-            'letter-spacing:.1em;line-height:1;white-space:nowrap;}'
-            '.nav-lang .lang-switch svg{width:14px;height:14px;color:var(--gold-bright,#C9A766);flex:none;}'
-            '.nav-lang .lang-cur{color:var(--gold-bright,#C9A766);}'
-            '.nav-lang .lang-sep{opacity:.4;}'
-            '.nav .nav-links .nav-lang a,.nav .nav-lang-mobile a{font-size:12px;font-weight:600;letter-spacing:.1em;color:#fff;opacity:.8;}'
-            '.nav .nav-links .nav-lang a:hover,.nav .nav-lang-mobile a:hover{opacity:1;color:var(--gold-bright,#C9A766);}'
+            'background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:999px;'
+            'color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1;white-space:nowrap;}'
+            '.nav-lang .lang-switch svg{width:14px;height:14px;color:#fff;opacity:.85;flex:none;}'
+            '.nav-lang .lang-cur{color:#fff;}'
+            '.nav-lang .lang-sep{opacity:.35;}'
+            '.nav .nav-links .nav-lang a,.nav .nav-lang-mobile a{font-size:12px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.55);}'
+            '.nav .nav-links .nav-lang a:hover,.nav .nav-lang-mobile a:hover{color:var(--gold-bright,#C9A766);}'
             '.nav.menu-open .nav-links li.nav-lang{border-bottom:none;padding:22px 0 4px;}'
             '.nav.menu-open .nav-lang .lang-switch{padding:12px 18px;font-size:15px;gap:10px;}'
             '.nav.menu-open .nav-lang .lang-switch svg{width:18px;height:18px;}'
-            '.nav.menu-open .nav-links .nav-lang a{display:inline;padding:0;font-size:15px;}'
-            '@media(min-width:1101px) and (max-width:1180px){.nav .nav-links{gap:12px;}}'
-            '@media(min-width:1181px) and (max-width:1280px){.nav .nav-links{gap:22px;}}'
-            '@media(min-width:1281px){.nav .nav-links{gap:28px;}}'
+            '.nav.menu-open .nav-links .nav-lang a{display:inline;padding:0;font-size:15px;color:rgba(255,255,255,.55)!important;}'
             '.nav-lang-mobile{display:none;}'
             '@media(max-width:1100px){.nav-lang-mobile{display:block;margin-left:auto;margin-right:4px;}.nav-lang-mobile + .nav-burger{margin-left:0;}}'
             '@media(max-width:360px){.nav-lang-mobile .lang-switch svg{display:none;}}')
