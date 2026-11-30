@@ -45,6 +45,13 @@ NAV_CSS = (
     '.nav.menu-open .nav-links a.nav-cta{background:var(--gold,#B0883F);border-color:var(--gold,#B0883F);color:var(--ink-deep,#0E1B2E)!important;}'
 )
 
+# Ajustes de layout no celular: números dos cases não estouram o cartão (PT e EN)
+LAYOUT_CSS = ('.case-metric-value .accent{margin-left:.22em;}'
+              '@media(max-width:600px){.case-metrics{gap:20px 26px;flex-wrap:wrap;}.case-metric-value{font-size:28px;}'
+              '.case-card-body{padding:26px 22px 30px;}.case-stats>div{min-width:0;flex:1 1 40%;}.cs-num{font-size:22px;}'
+              '.cs-label{overflow-wrap:anywhere;}}'
+              '@media(max-width:380px){.case-stats>div{flex-basis:100%;}.case-card-header{flex-wrap:wrap;}}')
+
 NAV_JS = ('<script>\n(function(){\n'
           '  document.querySelectorAll(".nav-dd").forEach(function(dd){\n'
           '    var b=dd.querySelector(".nav-dd-btn");\n'
@@ -77,7 +84,7 @@ for f in sorted(glob.glob('*.html')):
     html = html[:m.start()] + new_nav(slug, contact) + html[m.end():]
     head_end = html.index('</head>')
     k = html.rindex('</style>', 0, head_end)
-    html = html[:k] + NAV_CSS + html[k:]
+    html = html[:k] + NAV_CSS + LAYOUT_CSS + html[k:]
     html = html.replace('</body>', NAV_JS + '</body>', 1)
     open(f, 'w').write(html)
     print('menu novo:', f)

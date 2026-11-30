@@ -54,8 +54,16 @@ EXTRA = {  # textos que não passam pelo extrator (campos ocultos do formulário
     'Site Huntly — Varejo & Atacado': 'Site Huntly (EN) — Retail & Wholesale',
 }
 missing = set()
+SMALL = {'e': 'and', 'e a': 'and the', 'e o': 'and the'}
 def tr(s):
-    if s in T: return T[s]
+    if s in SMALL: return SMALL[s]
+    m = re.fullmatch(r'\+(\d{1,3}(?:\.\d{3})+|\d+)', s)
+    if m: return m.group(1).replace('.', ',') + '+'
+    if s in T:
+        t = T[s]
+        # trecho que começa com pontuação (", em 2020") vira texto que começa com letra: precisa de espaço
+        if t and s[0] in ',;:)' and t[0].isalnum(): t = ' ' + t
+        return t
     if s in EXTRA: return EXTRA[s]
     if re.search(r'[À-ÿ]', s) or re.search(r'\b(de|da|do|para|com|que|e)\b', s):
         missing.add(s)
@@ -184,6 +192,18 @@ def add_switcher(html, li):
         html = html[:k] + LANG_CSS + html[k:]
     return html
 
+# Títulos montados com <em> que, traduzidos palavra a palavra, ficam errados em inglês
+POST_FIX = {
+    'huntly-legal': [('Privacy <em>Privacy</em>.', 'Privacy <em>Policy</em>.')],
+    'huntly-recrutadores': [('Who is the ideal <em>Huntly Partner</em> ?', 'Who is the ideal <em>Huntly Partner</em>?'),
+                            ('Hear from those already in <em>Huntly Partner</em>.', 'Hear from current <em>Huntly Partners</em>.')],
+    'huntly-recrutamento-especializado': [('Experience in more than <em>20 industries</em> capabilities.',
+                                           'Experience in more than <em>20 industries</em>.')],
+    'huntly-recrutamento-varejo-atacado': [('Result <em>case study</em>.', 'Real <em>results</em>.')],
+}
+# Em inglês as frases têm outro comprimento: equilibra as linhas dos títulos para não sobrar palavra sozinha
+EN_CSS = 'h1,h2,h3,.hero-title,.section-title,.case-title,.case-h{text-wrap:balance;}p,li{text-wrap:pretty;}'
+
 def build_en(slug):
     src = 'index.html' if slug == 'index' else slug + '.html'
     raw = open(src).read()
@@ -205,7 +225,7 @@ def build_en(slug):
         if part.startswith('<'):
             out.append(fix_tag(part)); continue
         s = part.strip()
-        if s and has_words(s):
+        if s and (has_words(s) or s in SMALL or re.fullmatch(r'\+[\d.]+', s)):
             lead = part[:len(part) - len(part.lstrip())]
             trail = part[len(part.rstrip()):]
             out.append(lead + tr(s) + trail)
@@ -217,6 +237,11 @@ def build_en(slug):
                   '<link rel="canonical" href="' + BASE + SLUGS[slug] + '">\n' + hreflang_block(slug), html, count=1)
     html = add_switcher(html, lang_li('EN', 'PT', pt_path(slug), 'pt-BR', 'Ver em português', 'Language / Idioma'))
     html = html.replace('placeholder="(11) 99999-9999"', 'placeholder="+55 11 99999-9999"')
+    for a, b in POST_FIX.get(slug, []):
+        assert a in html, (slug, a)
+        html = html.replace(a, b)
+    k = html.rindex('</style>', 0, html.index('</head>'))
+    html = html[:k] + EN_CSS + html[k:]
     dest = SLUGS[slug].lstrip('/') + ('/index.html' if slug == 'index' else '.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w').write(html)
