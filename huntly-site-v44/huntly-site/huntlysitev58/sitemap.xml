@@ -1,69 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.huntly.com.br/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-executive-search</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-executive-search"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/executive-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-executive-search"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/executive-search</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-executive-search"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/executive-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-executive-search"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-recrutamento-especializado</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutamento-especializado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/specialized-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutamento-especializado"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/specialized-recruitment</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutamento-especializado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/specialized-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutamento-especializado"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-rpo</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-rpo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/rpo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-rpo"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/rpo</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-rpo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/rpo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-rpo"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-recrutamento-varejo-atacado</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutamento-varejo-atacado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/retail-wholesale-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutamento-varejo-atacado"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/retail-wholesale-recruitment</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutamento-varejo-atacado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/retail-wholesale-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutamento-varejo-atacado"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-recrutadores</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/partner-recruiters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutadores"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/partner-recruiters</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-recrutadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/partner-recruiters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-recrutadores"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-quem-somos</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-quem-somos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-quem-somos"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/about</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-quem-somos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-quem-somos"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-legal</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-legal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-legal"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/legal</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-legal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-legal"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-artigo-colapso-na-contratacao</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-colapso-na-contratacao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/why-companies-live-in-a-hiring-collapse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-colapso-na-contratacao"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/why-companies-live-in-a-hiring-collapse</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-colapso-na-contratacao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/why-companies-live-in-a-hiring-collapse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-colapso-na-contratacao"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-artigo-valor-do-talento</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-valor-do-talento"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/the-market-sets-the-value-of-talent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-valor-do-talento"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/the-market-sets-the-value-of-talent</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-valor-do-talento"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/the-market-sets-the-value-of-talent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-valor-do-talento"/>
   </url>
   <url>
     <loc>https://www.huntly.com.br/huntly-artigo-custo-da-contratacao-errada</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-custo-da-contratacao-errada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/the-real-cost-of-a-wrong-executive-hire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-custo-da-contratacao-errada"/>
+  </url>
+  <url>
+    <loc>https://www.huntly.com.br/en/the-real-cost-of-a-wrong-executive-hire</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.huntly.com.br/huntly-artigo-custo-da-contratacao-errada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.huntly.com.br/en/the-real-cost-of-a-wrong-executive-hire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.huntly.com.br/huntly-artigo-custo-da-contratacao-errada"/>
   </url>
 </urlset>
