@@ -54,6 +54,15 @@ EXTRA = {  # textos que não passam pelo extrator (campos ocultos do formulário
     'Site Huntly — Varejo & Atacado': 'Site Huntly (EN) — Retail & Wholesale',
 }
 missing = set()
+# Trechos que ficam iguais de propósito nas duas línguas (marcas, nomes, siglas, símbolos)
+KEEP = {'Huntly', 'Huntly Recrutamento Digital Ltda.', 'Huntly Brasil', 'Headhunters Recrutamento Digital',
+        'Renato Trindade', 'Barueri', 'sales', 'Executive Search', 'Headhunting', 'RPO', 'Board Search',
+        'Executive & Board Search', 'Executive &amp; Board Search', 'Home', '&rarr;', '&middot;', '&mdash;',
+        'Cielo', 'Atacadão', 'Banco BMG', 'EDP', 'Newave Energia', 'NIVEA', 'Decathlon', 'GWM', 'Algar Telecom',
+        'Banco PAN', 'Dasa', 'Sinqia', 'Odontoprev', 'Track & Field', 'Bracell', 'Coop', 'E-commerce &amp; Marketplaces',
+        'LinkedIn', 'WhatsApp', 'form-status ok', 'form-status err', 'Executive Search · C-Level · Board', 'C-Suite',
+        'Board · Real Estate', 'RPO · Recruitment Process Outsourcing', 'JJ', 'John Joseph', 'SG', 'Suzana Guerreiro',
+        'XX.XXX.XXX/0001-ZZ', 'Google Analytics', 'Formspree', 'atendimento@huntly.com.br', 'CEO & Founder'}
 SMALL = {'e': 'and', 'e a': 'and the', 'e o': 'and the'}
 def tr(s):
     if s in SMALL: return SMALL[s]
@@ -294,6 +303,10 @@ if __name__ == '__main__':
         open('sitemap.xml', 'w').write(sm)
         build_sitemap()
     print('gerado:', built)
+    # checagem rígida: todo trecho extraído precisa ter tradução ou estar em KEEP
+    sem = [t for i, (pg, t) in enumerate(segs) if i not in idx2en and t not in KEEP]
+    if sem:
+        print('ERRO: trechos sem tradução:'); [print('  -', t) for t in sem]; sys.exit(1)
     if missing:
         print('SEM TRADUÇÃO (%d):' % len(missing))
         for m in sorted(missing): print('  -', m[:120])
