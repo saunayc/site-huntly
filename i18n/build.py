@@ -57,6 +57,8 @@ missing = set()
 SMALL = {'e': 'and', 'e a': 'and the', 'e o': 'and the'}
 def tr(s):
     if s in SMALL: return SMALL[s]
+    mk = re.fullmatch(r'\+(\d+)k', s, re.I)
+    if mk: return mk.group(1) + 'K+'
     m = re.fullmatch(r'\+(\d{1,3}(?:\.\d{3})+|\d+)', s)
     if m: return m.group(1).replace('.', ',') + '+'
     if s in T:
@@ -202,7 +204,7 @@ POST_FIX = {
     'huntly-recrutamento-varejo-atacado': [('Result <em>case study</em>.', 'Real <em>results</em>.')],
 }
 # Em inglês as frases têm outro comprimento: equilibra as linhas dos títulos para não sobrar palavra sozinha
-EN_CSS = 'h1,h2,h3,.hero-title,.section-title,.case-title,.case-h{text-wrap:balance;}p,li{text-wrap:pretty;}'
+EN_CSS = '.case-metric-value .accent{margin-left:0;}h1,h2,h3,.hero-title,.section-title,.case-title,.case-h{text-wrap:balance;}p,li{text-wrap:pretty;}'
 
 def build_en(slug):
     src = 'index.html' if slug == 'index' else slug + '.html'
@@ -225,7 +227,7 @@ def build_en(slug):
         if part.startswith('<'):
             out.append(fix_tag(part)); continue
         s = part.strip()
-        if s and (has_words(s) or s in SMALL or re.fullmatch(r'\+[\d.]+', s)):
+        if s and (has_words(s) or s in SMALL or re.fullmatch(r'\+[\d.]+k?', s, re.I)):
             lead = part[:len(part) - len(part.lstrip())]
             trail = part[len(part.rstrip()):]
             out.append(lead + tr(s) + trail)
@@ -240,6 +242,9 @@ def build_en(slug):
     for a, b in POST_FIX.get(slug, []):
         assert a in html, (slug, a)
         html = html.replace(a, b)
+    # indicadores: espaço real entre número e palavra; milhares redondos no formato K+ (40K+)
+    html = re.sub(r'(case-metric-value">[^<]*?)(<span class="accent">)(?=[A-Za-z])', r'\1 \2', html)
+    html = re.sub(r'(<div class="stat-num">)(\d+),000\+<', r'\1\2K+<', html)
     k = html.rindex('</style>', 0, html.index('</head>'))
     html = html[:k] + EN_CSS + html[k:]
     dest = SLUGS[slug].lstrip('/') + ('/index.html' if slug == 'index' else '.html')
